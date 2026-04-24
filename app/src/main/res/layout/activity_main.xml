@@ -44,6 +44,8 @@
         android:layout_marginTop="?attr/actionBarSize"
         app:headerLayout="@layout/nav_header"
         android:fitsSystemWindows="true"
-        app:menu="@menu/nav_menu"/>
+        app:menu="@menu/nav_menu"
+        app:itemIconTint="@color/azul"
+        app:itemIconSize="5dp"/>
 
   </androidx.drawerlayout.widget.DrawerLayout>
