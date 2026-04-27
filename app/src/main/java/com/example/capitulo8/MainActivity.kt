@@ -1,64 +1,91 @@
 package com.example.capitulo8
 
 import android.os.Bundle
+import android.view.MenuItem
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
 import com.example.capitulo8.databinding.ActivityMainBinding
+import com.google.android.material.navigation.NavigationView
 
-class MainActivity : AppCompatActivity() {
+
+class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var toogle: ActionBarDrawerToggle
+    private lateinit var fragmnetManager: FragmentManager
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Configuração da Toolbar e Toggle
-        setSupportActionBar(binding.toolbar) // Garante que a toolbar funcione como ActionBar
-        toogle = ActionBarDrawerToggle(this, binding.drawerLayout, binding.toolbar, R.string.abrir, R.string.fechar)
-        binding.drawerLayout.addDrawerListener(toogle)
-        toogle.syncState()
 
-        supportActionBar?.title = "Magazine Luiza"
+        //Modo imersivo = o app ficar em tela cheia
 
-        // 2. FORÇAR AS BOLINHAS AZUIS A APARECEREM
-        // Isso remove a "máscara" cinza que o Android coloca em submenus
-        binding.navView.itemIconTintList = null
-
-        // 3. Modo imersivo
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowCompat.setDecorFitsSystemWindows(window,false)
         WindowInsetsControllerCompat(window, window.decorView).hide(WindowInsetsCompat.Type.statusBars())
 
-        // 4. Listener de Cliques
-        binding.navView.setNavigationItemSelectedListener { item ->
-            val id = item.itemId
+        setSupportActionBar(binding.toolbar)
 
-            // Se clicar em itens que têm submenu, não fechamos o Drawer e deixamos expandir
-            if (item.hasSubMenu()) {
-                // Para algumas versões do Material Design, retornar false é o suficiente.
-                // Se ainda não abrir, o Android tratará o clique automaticamente se não fizermos nada.
-                false
-            } else {
-                // Aqui colocamos as ações dos itens que REALMENTE fazem algo
-                when (id) {
-                    R.id.nav_negocio -> Toast.makeText(this, "Negócio Azul!", Toast.LENGTH_SHORT).show()
-                    R.id.nav_beneficios -> Toast.makeText(this, "Benefícios!", Toast.LENGTH_SHORT).show()
-                    R.id.nav_unimagalu -> Toast.makeText(this, "UniMagalu!", Toast.LENGTH_SHORT).show()
-                    R.id.nav_podcast -> Toast.makeText(this, "Podcast!", Toast.LENGTH_SHORT).show()
-                    R.id.nav_blog -> Toast.makeText(this, "Blog!", Toast.LENGTH_SHORT).show()
-                    R.id.nav_mulheres -> Toast.makeText(this, "Mulheres de Luiza!", Toast.LENGTH_SHORT).show()
-                }
+        toogle = ActionBarDrawerToggle(this, binding.drawerLayout, binding.toolbar, R.string.abrir, R.string.fechar)
+        binding.drawerLayout.addDrawerListener(toogle)
+        //sincroniza o icone
+        toogle.syncState()
+        supportActionBar?.title="Magazine Luiza" //MUDAR O NOME PARA O APP
 
-                // Só fechamos o menu lateral se o item for um "filho" (final)
-                binding.drawerLayout.closeDrawers()
-                true
+        binding.navView.setNavigationItemSelectedListener(this)
+
+        binding.bottomNaviation.setOnItemSelectedListener { item ->
+            when(item.itemId){
+                R.id.bottom_podcast -> openFragment(PodcastFragment())
+                R.id.bottom_beneficios -> openFragment(BeneficiosFragment())
+                R.id.bottom_market -> openFragment(MarketFragment())
+                R.id.bottom_blog -> openFragment(BlogFragment())
             }
+            true
         }
+        fragmnetManager = supportFragmentManager
+        openFragment(PodcastFragment())
+
+        binding.fab.setOnClickListener{
+            Toast.makeText(this,"Podcast", Toast.LENGTH_SHORT).show()
+        }
+
+        onBackPressedDispatcher.addCallback(this){
+            if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)){
+        }
+    }
+
+
+
+    override fun onNavigationItemSelected(item: MenuItem): Boolean {
+        when (item.itemId) {
+            R.id.nav_market -> openFragment(MarketFragment())
+            R.id.nav_negocio -> openFragment(NegocioFragment())
+            R.id.nav_beneficios -> openFragment(BeneficiosFragment())
+            R.id.nav_unimagalu -> openFragment(UnimagaluFragment())
+            R.id.nav_podcast -> openFragment(PodcastFragment())
+            R.id.nav_blog -> openFragment(BlogFragment())
+            R.id.nav_mulheres -> Toast.makeText(this, "Mulheres", Toast.LENGTH_SHORT).show()
+
+        }
+        binding.drawerLayout.closeDrawer((GravityCompat.START))
+        return true
+    }
+
+    private fun openFragment(fragment: Fragment){
+        val fragmentTransaction = fragmnetManager.beginTransaction()
+        fragmentTransaction.replace(R.id.fragment_container,fragment)
+        fragmentTransaction.commit()
     }
 }

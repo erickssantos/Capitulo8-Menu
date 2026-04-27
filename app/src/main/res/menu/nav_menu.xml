@@ -3,45 +3,39 @@
     <group android:checkableBehavior="single">
 
         <item
-            android:id="@+id/market"
+            android:id="@+id/nav_market"
             android:title="O Marketplace"
-            android:icon="@drawable/ic_circle">
-            <menu>
-                <item
-                    android:id="@+id/nav_negocio"
-                    android:title="Com Magalu seu negócio fica azul"
-                    android:icon="@drawable/ic_circle"/>
-                <item
-                    android:id="@+id/nav_beneficios"
-                    android:title="Benefícios"
-                    android:icon="@drawable/ic_circle"/>
+            android:icon="@drawable/ic_circle" />
 
-                <item
-                    android:id="@+id/nav_treinamentos"
-                    android:title="Treinamentos"
-                    android:icon="@drawable/ic_circle">
-                    <menu>
-                        <item
-                            android:id="@+id/nav_unimagalu"
-                            android:title="Unimagalu"
-                            android:icon="@drawable/ic_circle"/>
-                        <item
-                            android:id="@+id/nav_podcast"
-                            android:title="Podcast Papo de parceiro"
-                            android:icon="@drawable/ic_circle"/>
-                    </menu>
-                </item>
+        <item
+            android:id="@+id/nav_negocio"
+            android:title="Com Magalu seu negócio fica azul"
+            android:icon="@drawable/ic_circle" />
 
-                <item
-                    android:id="@+id/nav_blog"
-                    android:title="Blog"
-                    android:icon="@drawable/ic_circle"/>
-                <item
-                    android:id="@+id/nav_mulheres"
-                    android:title="Mulheres de Luiza"
-                    android:icon="@drawable/ic_circle"/>
-            </menu>
-        </item>
+        <item
+            android:id="@+id/nav_beneficios"
+            android:title="Benefícios"
+            android:icon="@drawable/ic_circle" />
+
+        <item
+            android:id="@+id/nav_unimagalu"
+            android:title="Unimagalu"
+            android:icon="@drawable/ic_circle" />
+
+        <item
+            android:id="@+id/nav_podcast"
+            android:title="Podcast Papo de parceiro"
+            android:icon="@drawable/ic_circle" />
+
+        <item
+            android:id="@+id/nav_blog"
+            android:title="Blog"
+            android:icon="@drawable/ic_circle" />
+
+        <item
+            android:id="@+id/nav_mulheres"
+            android:title="Mulheres de Luiza"
+            android:icon="@drawable/ic_circle" />
 
     </group>
 </menu>
