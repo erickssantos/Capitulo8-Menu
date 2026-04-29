@@ -9,12 +9,10 @@
     tools:context=".MainActivity"
     tools:openDrawer="start">
 
-
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/coordinatorLayout">
-
 
         <com.google.android.material.appbar.MaterialToolbar
             android:layout_width="match_parent"
@@ -43,24 +41,31 @@
             app:fabCradleMargin="10dp"
             app:fabAlignmentMode="center"
             app:fabCradleRoundedCornerRadius="50dp"
-            app:fabAnchorMode="cradle" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/azul"
-            android:contentDescription="Adicionar"
-            android:src="@drawable/ic_add"
-            app:layout_anchor="@id/bottomAppbar"
-            app:maxImageSize="40dp"/>
+            app:fabAnchorMode="cradle">
 
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/bottom_naviation"
                 android:background="@android:color/transparent"
+                app:elevation="0dp"
                 app:labelVisibilityMode="labeled"
-                app:menu="@menu/bottom_menu" />
+                app:menu="@menu/bottom_menu"
+                app:itemIconTint="@color/white"
+                app:itemIconSize="34dp"/>
+
+        </com.google.android.material.bottomappbar.BottomAppBar>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/azul"
+            android:contentDescription="Adicionar"
+            android:src="@drawable/ic_add"
+            app:layout_anchor="@id/bottomAppbar"
+            app:maxImageSize="40dp"
+            android:tint="@color/white"/>
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
@@ -76,4 +81,4 @@
         app:itemIconTint="@color/azul"
         app:itemIconSize="5dp"/>
 
-  </androidx.drawerlayout.widget.DrawerLayout>
+</androidx.drawerlayout.widget.DrawerLayout>

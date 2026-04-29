@@ -3,6 +3,7 @@ package com.example.capitulo8
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
@@ -58,11 +59,15 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
         openFragment(PodcastFragment())
 
         binding.fab.setOnClickListener{
-            Toast.makeText(this,"Podcast", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this,"Adicionar", Toast.LENGTH_SHORT).show()
         }
 
         onBackPressedDispatcher.addCallback(this){
             if (binding.drawerLayout.isDrawerOpen(GravityCompat.START)){
+                binding.drawerLayout.closeDrawer(GravityCompat.START)
+            }else{
+                finish()
+            }
         }
     }
 
